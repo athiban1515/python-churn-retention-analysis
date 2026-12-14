@@ -13,4 +13,4 @@ The datasets are retrieved by the notebook and are not stored in this repository
 - Worksheet used: `Year 2010-2011`
 - Purpose: monthly customer cohort and repeat-purchase retention analysis.
 
-An internet connection is required to retrieve the source data. Please refer to the original repositories for dataset licensing and attribution information.
+An internet connection is required to retrieve the source data.
