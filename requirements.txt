@@ -2,7 +2,6 @@ pandas
 numpy
 matplotlib
 seaborn
-scikit-learn
 openml
 openpyxl
 jupyter

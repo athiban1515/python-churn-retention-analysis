@@ -95,15 +95,13 @@ This project provides a descriptive analytics workflow (without machine learning
 
 ```text
 python-churn-retention-analysis/
-├── README.md
-├── notebooks/
-│   └── Customer_Churn_and_Retention_Analysis.ipynb
 ├── data/
 │   └── README.md
 ├── images/
-│   └── README.md
+├── notebooks/
+│   └── Customer_Churn_and_Retention_Analysis.ipynb
+├── README.md
 ├── requirements.txt
-└── .gitignore
 ```
 
 ## How to Run
