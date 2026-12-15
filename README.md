@@ -46,17 +46,50 @@ This project explores customer churn and repeat-purchase retention through two i
 9. Summarize findings, recommendations, and limitations.
 
 ## Key Findings
+## Customer Churn & Retention Analysis
 
-### Telco Customer Churn
-- Overall churn rate: **approximately 26.54%**.
-- Overall retained-customer rate: **approximately 73.46%**.
-- Contract type, payment method, senior-citizen status, and tenure are explored as churn segmentation dimensions.
-- Month-to-month contracts and electronic-check payment users are important groups for further investigation.
+This project provides a descriptive analytics workflow (without machine learning models) examining customer churn and repeat-purchase retention across two distinct datasets: **Telco Customer Churn** and **Online Retail (2010–2011)**. Because the two datasets represent different business models and retention definitions, they are cleaned and analyzed separately.
 
-These are observed associations, not evidence that an individual attribute causes churn.
+---
 
-### Online Retail II
-Monthly cohorts are defined using each customer's first observed purchase month. Retention is calculated relative to that cohort's own first month, so each valid cohort starts at 100%. The heatmap compares repeat purchasing across cohorts and months since first purchase.
+### Datasets & Scope
+
+* **Telco Customer Churn:** OpenML dataset `42178` containing `7,043` rows and `20` columns focused on subscription churn (`Churn` = `"Yes"` / `"No"`).
+* **Online Retail (2010–2011):** UCI Online Retail II Excel workbook (`541,910` raw transaction lines) used for monthly cohort repeat-purchase retention analysis across `13` analysis months (`2010-12` through `2011-12`).
+
+---
+
+### Key Findings
+
+#### 1. Telco Customer Churn
+* **Overall Churn Rate:** Out of `7,043` records, `5,174` (`73.46%`) were retained and `1,869` (`26.54%`) churned.
+* **Contract Length:** Churn decreases sharply with longer contract terms:
+  * **Month-to-month:** `42.7%` churn (`57.3%` retained)
+  * **One year:** `11.3%` churn (`88.7%` retained)
+  * **Two year:** `2.8%` churn (`97.2%` retained)
+* **Demographics (Senior Citizen Status & Gender):** Senior citizens (`SeniorCitizen = 1`) churn at a much higher rate than non-seniors (`SeniorCitizen = 0`) across both genders, with only minor differences between female and male customers within each group:
+  * **Female Senior Citizens:** `42.25%` churn (`0.423` proportion)
+  * **Male Senior Citizens:** `41.11%` churn (`0.411` proportion)
+  * **Female Non-Seniors:** `23.94%` churn (`0.239` proportion)
+  * **Male Non-Seniors:** `23.28%` churn (`0.233` proportion)
+* **Data Quality & Tenure Notes:** Coercing `TotalCharges` to numeric surfaced `11` missing values, all among customers with `tenure == 0` and `Churn == "No"`. The dataset also contains `22` duplicate rows and no customer ID column. Tenure is plotted month-by-month, while multi-feature breakdowns (such as payment method and internet/add-on services) and churn-by-tenure summary tables remain areas for further expansion.
+
+#### 2. Online Retail Cohort Retention (2010–2011)
+* **Filtering & Scope:** After dropping rows with missing `Customer ID` or `InvoiceDate`, removing cancelled invoices (starting with `"C"`), and retaining positive `Quantity` and `Price`, the working dataset comprises `397,885` purchase lines, `4,338` unique customers, and `13` analysis months (`2010-12` to `2011-12`).
+* **Cohort Normalization Fix:** Earlier cohorts are normalized against each cohort's initial purchase-month size (`CohortIndex == 1`) rather than the first calendar-month column, resolving missing and distorted retention ratios.
+* **Repeat-Purchase Behavior:**
+  * Retention drops markedly from Month 1 (`CohortIndex = 1` at `1.0` / `100%`) to Month 2 (`CohortIndex = 2`), ranging from `0.111` (`11.1%`) for the `2011-11` cohort to `0.366` (`36.6%`) for the `2010-12` cohort.
+  * Earlier cohorts (such as `2010-12` and `2011-01`) show stronger multi-month repeat activity over time (for example, `2010-12` reaches `0.503` at `CohortIndex = 12` and `0.266` at `CohortIndex = 13`), reflecting longer tracking windows and year-end/seasonal purchasing.
+  * Later diagonal entries reflect partial or truncated period coverage (such as `2011-02` at `CohortIndex = 11` with `0.068` and `2011-04` at `CohortIndex = 9` with `0.073`).
+
+---
+
+### Business Recommendations
+
+* **Encourage Longer Contract Commitments:** Offer targeted incentives (such as introductory discounts, waived fees, or bundled add-ons) to shift month-to-month subscribers (`42.7%` churn) toward one-year (`11.3%` churn) or two-year (`2.8%` churn) agreements.
+* **Audit Senior-Citizen Experience:** With senior-citizen churn above `41%` for both men and women versus roughly `23–24%` for non-seniors, review billing clarity, pricing tiers, support touchpoints, and service bundles for older customers.
+* **Improve Early Repeat-Purchase Conversion:** Because most retail cohorts lose a large share of initial buyers by `CohortIndex = 2`, introduce post-first-order retention touchpoints (such as replenishment reminders, onboarding follow-ups, or second-order incentives).
+* **Expand Diagnostic Coverage:** Add breakdowns for `PaymentMethod`, `InternetService`, add-on services, and revenue/order metrics, and verify/deduplicate the `22` duplicate Telco rows before finalizing production recommendations.
 
 ## Repository Structure
 
